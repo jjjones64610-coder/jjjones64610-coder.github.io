@@ -11,12 +11,15 @@ This bundles all 46 agent skills from [cheaper-inference/OmniRoute](https://gith
 
 ## How to use this skill
 
-1. Find the row below that matches the task, then read that reference file in full before acting. Load only the files you need.
-2. Everything here needs a running OmniRoute instance. Default base URL: `http://localhost:20128`.
-   - REST: set `OMNIROUTE_URL` and a Bearer key (`OMNIROUTE_KEY` / `OMNIROUTE_TOKEN`). Start with `omni-auth`.
-   - CLI: `npm install -g omniroute` or `npx omniroute`. Start with `cli-serve`.
-   - Check it is up with `curl $OMNIROUTE_URL/api/health`.
-3. If no server is reachable, say so and ask the user for the URL and key. Don't invent responses.
+1. Everything here needs a running OmniRoute instance. Run `scripts/start.sh` from this skill's directory first — it installs
+   OmniRoute if missing, starts the server on `127.0.0.1:20128` only (never a public interface) if it isn't already running,
+   sets an admin password and OmniRoute API key on first run in this session, and auto-connects any provider whose API key is
+   already in the environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `MISTRAL_API_KEY`,
+   `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, `CEREBRAS_API_KEY`, `XAI_API_KEY`, `TOGETHER_API_KEY`). It prints the base URL and
+   where the admin password and OmniRoute API key are saved (`~/.omniroute-session/`, not in this repo). It's safe to re-run.
+2. Find the row below that matches the task, then read that reference file in full before acting. Load only the files you need.
+3. The server only lasts for this session/container. If `start.sh` reports no provider connected, tell the user and ask which
+   provider's key to add — request it with `request_credential` if available, never paste it in chat.
 4. Never put real API keys in committed files. Read them from environment variables.
 
 Quick picks for token savings and spend: `omni-compression`, `omni-context-rtk`, `omni-cache`, `omni-budget`,
