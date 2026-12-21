@@ -5,6 +5,20 @@
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github"
+    },
+    "watermark-remover": {
+      "commit": "8320bad225839afca084be0673464ff345dc3f3a",
+      "computedHash": "1a67aad78c6ed949f74240657ff1dbffbf3812512ea6a428d627e107edf9a81f",
+      "skillPath": "skills/clean-user-facing-text/SKILL.md",
+      "source": "guillaumemeyer/watermarks-remover",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "computedHash": "5ecbacbfa039a4549479be8cf2e9c52ad051d6d8b615be862aa706e3d9c5c380",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
     }
   },
   "version": 2
