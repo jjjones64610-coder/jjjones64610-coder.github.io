@@ -5,9 +5,16 @@
         "source": "github",
         "repo": "bradautomates/claude-video"
       }
+    },
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
     }
   },
   "enabledPlugins": {
-    "watch@claude-video": true
+    "watch@claude-video": true,
+    "codex@openai-codex": true
   }
 }
